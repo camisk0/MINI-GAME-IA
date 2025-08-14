@@ -1,0 +1,242 @@
+/* Fonte Pixel com estilo game retrô */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+  --fundo: #0b0c1c;
+  --azul-escuro: #1a1e50;
+  --azul: #3447ab;
+  --azul-claro: #7c8ae4;
+  --roxo: #5d3fd3;
+  --roxo-claro: #927de0;
+  --verde: #7de08b;
+  --vermelho: #e07c7c;
+  --texto-claro: #f0f0f8;
+  --texto-secundario: #aaaacf;
+  --botao-bg: #5d3fd3;
+  --botao-hover: #927de0;
+  --sombra: rgba(0, 0, 0, 0.5);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', cursive;
+  user-select: none;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto-claro);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow-x: hidden;
+  padding: 15px;
+}
+
+.container {
+  background: linear-gradient(135deg, var(--azul-escuro), var(--azul));
+  border-radius: 18px;
+  width: 100%;
+  max-width: 620px;
+  padding: 35px 30px;
+  box-shadow: 0 0 30px var(--roxo-claro);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Tela missão */
+.tela-missao {
+  background: rgba(20, 20, 60, 0.85);
+  border: 3px solid var(--roxo-claro);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 0 20px var(--roxo);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.tela-inicial {
+  background: rgba(30, 30, 70, 0.85);
+  border: 3px solid var(--roxo-claro);
+  border-radius: 15px;
+  padding: 25px 30px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px var(--azul-claro);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--texto-secundario);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Ocultar telas */
+.tela-missao,
+.tela-inicial,
+.caixa-perguntas,
+.caixa-alternativas,
+.caixa-resultado {
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+}
+
+.mostrar {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  pointer-events: auto !important;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Títulos */
+h1 {
+  color: var(--roxo-claro);
+  font-size: 1.5rem;
+  margin-bottom: 35px;
+  text-shadow: 0 0 12px var(--roxo);
+}
+
+/* Perguntas */
+.caixa-perguntas {
+  font-size: 0.85rem;
+  color: var(--texto-claro);
+  margin-bottom: 30px;
+  min-height: 75px;
+  text-shadow:
+    1px 1px 0 #222,
+    2px 2px 0 #222;
+}
+
+/* Alternativas estilo botões verticais */
+.caixa-alternativas {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+/* Botões estilo pixel com brilho */
+button {
+  cursor: pointer;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.65rem;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 0 15px var(--botao-bg);
+  color: var(--texto-claro);
+  background-color: var(--botao-bg);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow:
+    0 0 4px #b4b0ff,
+    0 0 8px #927de0;
+  outline-offset: 4px;
+}
+
+button:hover,
+button:focus {
+  background-color: var(--botao-hover);
+  box-shadow: 0 0 28px var(--botao-hover);
+  outline: none;
+  color: #f5f5f5;
+}
+
+/* Botões alternativas */
+.caixa-alternativas button {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+/* Resultado final */
+.caixa-resultado {
+  background: rgba(30, 30, 70, 0.85);
+  border: 3px solid var(--roxo-claro);
+  border-radius: 18px;
+  padding: 30px 25px;
+  box-shadow: 0 0 25px var(--roxo);
+  color: var(--texto-claro);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  user-select: none;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Texto resultado */
+.texto-resultado {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--roxo-claro);
+  text-shadow:
+    1px 1px 0 #12121a,
+    2px 2px 4px var(--roxo);
+}
+
+/* Botão resultado */
+.btn-novamente {
+  background-color: var(--verde);
+  box-shadow: 0 0 18px #7de08b;
+  color: var(--fundo);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 14px 20px;
+  border-radius: 15px;
+  text-transform: uppercase;
+  transition: background-color 0.4s ease;
+  margin-top: auto;
+}
+
+.btn-novamente:hover,
+.btn-novamente:focus {
+  background-color: #5abb5a;
+  box-shadow: 0 0 25px #a1e3a1;
+  color: #081108;
+  outline: none;
+}
+
+/* Gráfico canvas */
+#graficoDashboard {
+  width: 90%;
+  max-width: 480px;
+  height: 250px;
+  margin-top: 15px;
+  filter: drop-shadow(0 0 10px var(--roxo));
+  border-radius: 15px;
+}
+
+/* Canvas confete em full screen */
+#confete {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: none;
+}
+
+/* ANIMAÇÕES DE APARECER SUAVES */
+.fade-in {
+  animation: fadeInUp 0.7s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Você decide o futuro da IA - Julya</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section class="tela-missao mostrar">
+      <h1>Missão Julya: Decida o Futuro da IA</h1>
+      <button class="btn-entrar">Entrar</button>
+    </section>
+
+    <section class="tela-inicial">
+      <p>
+        Em um mundo dominado por Inteligência Artificial, Julya deve tomar decisões que definirão o futuro da humanidade.<br /><br />
+        Será que a tecnologia nos salvará ou nos dominará? Escolha com sabedoria.
+      </p>
+      <button class="btn-iniciar">Iniciar</button>
+    </section>
+
+    <section class="caixa-perguntas"></section>
+    <section class="caixa-alternativas"></section>
+
+    <section class="caixa-resultado">
+      <p class="texto-resultado"></p>
+      <canvas id="graficoDashboard" aria-label="Gráfico das escolhas de Julya" role="img"></canvas>
+      <button class="btn-novamente">Jogar novamente</button>
+    </section>
+  </main>
+
+  <canvas id="confete"></canvas>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
